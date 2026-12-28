@@ -115,8 +115,8 @@ export class CliConnectFourCommandProcessor implements ICliCommandProcessor {
     metadata?: CliProcessorMetadata | undefined = {
         module: 'games',
         icon: '\uD83D\uDD34', // red circle emoji
-        requiredCoreVersion: '>=2.0.0 <3.0.0',
-        requiredCliVersion: '>=2.0.0 <3.0.0',
+        requiredCoreVersion: '>=3.0.0 <4.0.0',
+        requiredCliVersion: '>=3.0.0 <4.0.0',
     };
 
     controls: ICliCommandControls = {
