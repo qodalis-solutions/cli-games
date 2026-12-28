@@ -5,6 +5,14 @@ This document records all notable changes to the Qodalis CLI game plugins
 `-connect-four`, `-hangman`, `-fifteen-puzzle`, `-mastermind`).
 This project adheres to [Semantic Versioning](https://semver.org/); every game shares one version.
 
+## v3.0.0
+
+### Built for Qodalis CLI 3
+
+- All ten games are built for Qodalis CLI 3 (plugin API 3): each module declares `apiVersion: 3`, each `package.json` carries `"qodalis": { "apiVersion": 3, "category": "games" }`, and the commands require `@qodalis/cli-core` `>=3.0.0 <4.0.0`. The CLI 3 engine refuses plugins built for CLI 2.
+- `@qodalis/cli-core` `^3.0.0` is the peer dependency now. CLI 2 hosts stay on 2.4.x.
+- The commands, options and saved scores are unchanged; the help lists them under the Games category.
+
 ## v2.4.3
 
 ### New games

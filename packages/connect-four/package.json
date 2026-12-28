@@ -1,6 +1,6 @@
 {
   "name": "@qodalis/cli-connect-four",
-  "version": "2.4.3",
+  "version": "3.0.0",
   "description": "@qodalis/cli extension for playing Connect Four against the computer in the terminal.",
   "author": "Nicolae Lupei, Qodalis Solutions",
   "license": "MIT",
@@ -23,6 +23,10 @@
     "README.md"
   ],
   "sideEffects": false,
+  "qodalis": {
+    "apiVersion": 3,
+    "category": "games"
+  },
   "main": "./dist/public-api.js",
   "module": "./dist/public-api.mjs",
   "types": "./dist/public-api.d.ts",
@@ -39,9 +43,9 @@
     "build": "tsup"
   },
   "peerDependencies": {
-    "@qodalis/cli-core": "^2.4.1"
+    "@qodalis/cli-core": "^3.0.0"
   },
   "devDependencies": {
-    "@qodalis/cli-core": "^2.4.1"
+    "@qodalis/cli-core": "^3.0.0"
   }
 }

@@ -26,7 +26,7 @@ function writeVersionFiles() {
     const { version } = readJson(packageJson);
     fs.writeFileSync(
       versionFile,
-      `\n// Automatically generated during build\nexport const LIBRARY_VERSION = '${version}';\nexport const API_VERSION = 2;\n  `,
+      `\n// Automatically generated during build\nexport const LIBRARY_VERSION = '${version}';\nexport const API_VERSION = 3;\n  `,
       "utf8",
     );
     console.log(`Version ${version} written to packages/${name}/src/lib/version.ts`);

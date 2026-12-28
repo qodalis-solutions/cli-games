@@ -15,7 +15,7 @@ Terminal games for the [Qodalis CLI](https://github.com/qodalis-solutions/web-cl
 | [`@qodalis/cli-tetris`](https://www.npmjs.com/package/@qodalis/cli-tetris) | `tetrisModule` | `tetris` | Tetris |
 | [`@qodalis/cli-wordle`](https://www.npmjs.com/package/@qodalis/cli-wordle) | `wordleModule` | `wordle` | Wordle |
 
-Every game shares one version. `@qodalis/cli-core` is a peer dependency (`^2.4.1`).
+Every game shares one version. `@qodalis/cli-core` is a peer dependency (`^3.0.0`).
 
 ## Use a game
 
