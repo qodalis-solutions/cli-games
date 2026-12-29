@@ -1,6 +1,6 @@
 {
   "name": "@qodalis/cli-mastermind",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "@qodalis/cli extension for playing Mastermind (code breaking) in the terminal.",
   "author": "Nicolae Lupei, Qodalis Solutions",
   "license": "MIT",
@@ -44,7 +44,7 @@
     "build": "tsup"
   },
   "peerDependencies": {
-    "@qodalis/cli-core": "^3.0.0"
+    "@qodalis/cli-core": "^3.1.0"
   },
   "devDependencies": {
     "@qodalis/cli-core": "^3.0.0"
