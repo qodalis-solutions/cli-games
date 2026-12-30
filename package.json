@@ -1,6 +1,6 @@
 {
   "name": "qodalis-cli-games",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "private": true,
   "description": "Terminal games for the Qodalis CLI: @qodalis/cli-2048, -minesweeper, -snake, -tetris, -wordle, -sudoku, -connect-four, -hangman, -fifteen-puzzle, -mastermind",
   "license": "MIT",

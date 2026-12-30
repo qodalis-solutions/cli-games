@@ -5,6 +5,10 @@ This document records all notable changes to the Qodalis CLI game plugins
 `-connect-four`, `-hangman`, `-fifteen-puzzle`, `-mastermind`).
 This project adheres to [Semantic Versioning](https://semver.org/); every game shares one version.
 
+## v3.2.0
+
+This version has no changes of its own. It is released so every Qodalis package keeps one version, together with a setup wizard for Plugin store plugins in the servers and Qodalis Console.
+
 ## v3.1.1
 
 This version has no changes of its own. It is released so every Qodalis package keeps one version, together with a Node server fix for a crash in the secrets routes.
