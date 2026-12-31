@@ -5,6 +5,10 @@ This document records all notable changes to the Qodalis CLI game plugins
 `-connect-four`, `-hangman`, `-fifteen-puzzle`, `-mastermind`).
 This project adheres to [Semantic Versioning](https://semver.org/); every game shares one version.
 
+## v3.4.0
+
+This version has no changes of its own. It is released so every Qodalis package keeps one version, together with the other Qodalis packages at 3.4.0.
+
 ## v3.3.0
 
 This version has no changes of its own. It is released so every Qodalis package keeps one version, together with the `logs-seq` plugin for the Node and Python servers (the server's logs go to Seq, and the Console's Logs page and `admin logs` read their history from there) and a fix in the Docker plugin of the servers, which no longer lists a compose folder a second time as a `down` stack when its file already runs as a project of another name.
