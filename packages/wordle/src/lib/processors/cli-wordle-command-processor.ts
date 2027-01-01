@@ -46,7 +46,7 @@ const ansi = {
         red: `${CSI}91m`,
         yellow: `${CSI}93m`,
         cyan: `${CSI}36m`,
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
         gray: `${CSI}90m`,
         magenta: `${CSI}35m`,
         black: `${CSI}30m`,
@@ -591,13 +591,13 @@ export class CliWordleCommandProcessor implements ICliCommandProcessor {
         if (this.gameOver) {
             buf.push(
                 ansi.dim,
-                '[R] New Game  [Q] Quit',
+                'r new game · q quit',
                 ansi.reset,
             );
         } else {
             buf.push(
                 ansi.dim,
-                '[A-Z] Type  [Backspace] Delete  [Enter] Submit  [Esc] Quit',
+                'a-z type · backspace delete · enter submit · esc quit',
                 ansi.reset,
             );
         }
@@ -664,7 +664,7 @@ export class CliWordleCommandProcessor implements ICliCommandProcessor {
                 const bgColor = this.getStatusBgColor(evaluation[c]);
                 buf.push(
                     bgColor,
-                    ansi.fg.white,
+                    ansi.fg.brightWhite,
                     ansi.bold,
                     `  ${displayLetter}  `,
                     ansi.reset,
@@ -813,11 +813,11 @@ export class CliWordleCommandProcessor implements ICliCommandProcessor {
         switch (status) {
             case LetterStatus.Correct:
             case LetterStatus.Absent:
-                return ansi.fg.white;
+                return ansi.fg.brightWhite;
             case LetterStatus.Present:
                 return ansi.fg.black;
             case LetterStatus.Unused:
-                return ansi.fg.white;
+                return ansi.fg.brightWhite;
         }
     }
 }

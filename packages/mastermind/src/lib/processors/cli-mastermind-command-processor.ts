@@ -46,7 +46,7 @@ const ansi = {
     hideCursor: `${CSI}?25l`,
     cursorTo: (row: number, col: number) => `${CSI}${row};${col}H`,
     fg: {
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
         black: `${CSI}30m`,
         cyan: `${CSI}36m`,
         yellow: `${CSI}93m`,
@@ -580,17 +580,17 @@ export class CliMastermindCommandProcessor implements ICliCommandProcessor {
         row += 1;
         buf.push(ansi.cursorTo(row++, x));
         if (this.gameOver) {
-            buf.push(ansi.dim, '[R] New game  [Q] Quit', ansi.reset);
+            buf.push(ansi.dim, 'r new game · q quit', ansi.reset);
         } else {
             buf.push(
                 ansi.dim,
-                '[1-6] Colour  [←→] Slot  [↑↓] Cycle',
+                '1-6 colour · ←/→ slot · ↑/↓ cycle',
                 ansi.reset,
             );
             buf.push(ansi.cursorTo(row, x));
             buf.push(
                 ansi.dim,
-                '[⌫] Del  [Enter] Guess  [Esc] Quit',
+                '⌫ delete · enter guess · esc quit',
                 ansi.reset,
             );
         }

@@ -12,8 +12,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0)
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
       '@types/jasmine':
         specifier: ~5.1.0
         version: 5.1.15
@@ -66,62 +66,62 @@ importers:
   packages/2048:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/connect-four:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/fifteen-puzzle:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/hangman:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/mastermind:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/minesweeper:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/snake:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/sudoku:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/tetris:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
   packages/wordle:
     devDependencies:
       '@qodalis/cli-core':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.7.0
+        version: 3.7.0
 
 packages:
 
@@ -372,8 +372,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@qodalis/cli-core@3.1.0':
-    resolution: {integrity: sha512-IHJOL9y4jHyI037sQKPppjmyT5Hl4eHoa4ZEjb11WCmoOiPGJ/86pjC4D1CP1uziETsz+SB4F7t9X5ChNyjqyg==}
+  '@qodalis/cli-core@3.7.0':
+    resolution: {integrity: sha512-OtpQnNyCaLvTUJox4bib4PKCrGRtnvOl4scRGEvS9vBMDKuaWd6hdsFfOONhJyHaqJ9z9iXgAp++Wx26rnXURQ==}
 
   '@rollup/rollup-android-arm-eabi@4.68.2':
     resolution: {integrity: sha512-ItKrNMkEL3hy85kLBXwB0+M6CWWVI8vr7RV+Eb7oDlQIMXLaiEhGfdaj5jAUadYn2v3nwzAhIRl/nLyjAqV9vQ==}
@@ -1774,7 +1774,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@qodalis/cli-core@3.1.0':
+  '@qodalis/cli-core@3.7.0':
     dependencies:
       '@xterm/xterm': 6.0.0
 

@@ -54,7 +54,7 @@ const ansi = {
     showCursor: `${CSI}?25h`,
     cursorTo: (row: number, col: number) => `${CSI}${row};${col}H`,
     fg: {
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
         cyan: `${CSI}36m`,
         yellow: `${CSI}93m`,
         green: `${CSI}32m`,
@@ -975,8 +975,8 @@ export class CliSudokuCommandProcessor implements ICliCommandProcessor {
         buf.push(
             '  ',
             this.notesMode
-                ? `${ansi.fg.yellow}${ansi.bold}[N] NOTES ON${ansi.reset}`
-                : `${ansi.dim}[N] Notes off${ansi.reset}`,
+                ? `${ansi.fg.yellow}${ansi.bold}● notes on${ansi.reset}`
+                : `${ansi.dim}○ notes off${ansi.reset}`,
         );
 
         if (this.errors > 0) {
@@ -993,7 +993,7 @@ export class CliSudokuCommandProcessor implements ICliCommandProcessor {
         buf.push(ansi.cursorTo(hudRow + 2, this.offsetX));
         buf.push(
             ansi.dim,
-            '  [1-9] Place  [0/\u232B] Clear  [N] Notes  [H] Hint  [C] Check  [Esc] Quit',
+            '  1-9 place · 0/\u232B clear · n notes · h hint · c check · esc quit',
             ansi.reset,
         );
 
@@ -1072,7 +1072,7 @@ export class CliSudokuCommandProcessor implements ICliCommandProcessor {
         buf.push(
             ansi.reset,
             ansi.dim,
-            '  [R] New Game  [Q] Quit  ',
+            '  r new game · q quit     ',
             ansi.reset,
             borderColor,
         );

@@ -228,6 +228,21 @@ describe('CliFifteenPuzzleCommandProcessor', () => {
         expect(out.errors.length).toBe(0);
     });
 
+    it('reports a bad size through context.view when the host has it (3.7+)', async () => {
+        const p = new CliFifteenPuzzleCommandProcessor();
+        const { context, out } = createContext();
+        const error = jasmine.createSpy('error').and.resolveTo();
+        context.view = { error };
+        await p.processCommand(
+            { command: 'fifteen', args: { size: 9 } } as any,
+            context,
+        );
+        expect(error).toHaveBeenCalledTimes(1);
+        expect(error.calls.mostRecent().args[1].hint).toContain('fifteen');
+        expect(out.errors.length).toBe(0);
+        expect(context.enterFullScreenMode).not.toHaveBeenCalled();
+    });
+
     it('fits within 40 columns', async () => {
         const { context } = await startWith(ONE_FROM_SOLVED);
         const output: string =

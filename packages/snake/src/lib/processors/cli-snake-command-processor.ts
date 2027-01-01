@@ -48,7 +48,7 @@ const ansi = {
         red: `${CSI}91m`,
         yellow: `${CSI}93m`,
         cyan: `${CSI}36m`,
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
         gray: `${CSI}90m`,
         magenta: `${CSI}35m`,
         reset: `${CSI}0m`,
@@ -286,10 +286,8 @@ export class CliSnakeCommandProcessor implements ICliCommandProcessor {
                     sorted.forEach((entry, i) => {
                         const rank = `${i + 1}`.padStart(2);
                         const score = `${entry.score}`.padStart(6);
-                        const medal =
-                            i === 0 ? ' \uD83E\uDD47' : i === 1 ? ' \uD83E\uDD48' : i === 2 ? ' \uD83E\uDD49' : '   ';
                         context.writer.writeln(
-                            `  ${rank}. ${context.writer.wrapInColor(score, CliForegroundColor.Cyan)}  ${entry.date}${medal}`,
+                            `  ${rank}. ${context.writer.wrapInColor(score, CliForegroundColor.Cyan)}  ${entry.date}`,
                         );
                     });
                     context.writer.writeln();
@@ -637,7 +635,7 @@ export class CliSnakeCommandProcessor implements ICliCommandProcessor {
         buf.push(ansi.cursorTo(hudRow + 1, this.offsetX));
         buf.push(
             ansi.dim,
-            '  [WASD/Arrows] Move  [Space] Pause  [Esc] Quit',
+            '  wasd/arrows move · space pause · esc quit',
             ansi.reset,
         );
 
@@ -692,7 +690,7 @@ export class CliSnakeCommandProcessor implements ICliCommandProcessor {
         buf.push(
             ansi.reset,
             ansi.dim,
-            ' [R] Retry [Q] Quit',
+            ' r retry · q quit  ',
             ansi.reset,
             ansi.fg.red,
         );

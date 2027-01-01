@@ -39,7 +39,7 @@ const ansi = {
         darkRed: `${CSI}31m`,
         yellow: `${CSI}93m`,
         cyan: `${CSI}36m`,
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
         gray: `${CSI}90m`,
     },
     bold: `${CSI}1m`,
@@ -516,8 +516,8 @@ export class CliHangmanCommandProcessor implements ICliCommandProcessor {
 
         // ── Controls hint ────────────────────────────────────────────
         const controls = over
-            ? '[R] New Game  [Q] Quit'
-            : 'A-Z/Enter Guess  Esc Quit';
+            ? 'r new game · q quit'
+            : 'a-z/enter guess · esc quit';
         buf.push(this.centered(controls, row), ansi.dim, controls, ansi.reset);
 
         context.terminal.write(buf.join(''));

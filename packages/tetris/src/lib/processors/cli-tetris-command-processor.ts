@@ -52,7 +52,7 @@ const ansi = {
         blue: `${CSI}94m`,
         magenta: `${CSI}95m`,
         cyan: `${CSI}96m`,
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
         gray: `${CSI}90m`,
         orange: `${CSI}38;5;208m`,
         brightCyan: `${CSI}96m`,
@@ -410,10 +410,8 @@ export class CliTetrisCommandProcessor implements ICliCommandProcessor {
                         const score = `${entry.score}`.padStart(8);
                         const lvl = `Lv${entry.level}`.padStart(4);
                         const lines = `${entry.lines}L`.padStart(4);
-                        const medal =
-                            i === 0 ? ' \uD83E\uDD47' : i === 1 ? ' \uD83E\uDD48' : i === 2 ? ' \uD83E\uDD49' : '   ';
                         context.writer.writeln(
-                            `  ${rank}. ${context.writer.wrapInColor(score, CliForegroundColor.Cyan)}  ${lvl}  ${lines}  ${entry.date}${medal}`,
+                            `  ${rank}. ${context.writer.wrapInColor(score, CliForegroundColor.Cyan)}  ${lvl}  ${lines}  ${entry.date}`,
                         );
                     });
                     context.writer.writeln();
@@ -885,7 +883,7 @@ export class CliTetrisCommandProcessor implements ICliCommandProcessor {
         buf.push(ansi.cursorTo(bottomRow + 2, this.offsetX));
         buf.push(
             ansi.dim,
-            '  [Space] Hard Drop  [P] Pause  [Esc] Quit',
+            '  space drop · p pause · esc quit',
             ansi.reset,
         );
 
@@ -962,7 +960,7 @@ export class CliTetrisCommandProcessor implements ICliCommandProcessor {
 
         buf.push(ansi.cursorTo(centerY + 1, boxLeft));
         buf.push(BOX.vertical);
-        buf.push(ansi.reset, ansi.dim, '  [R] Retry  [Q] Quit '.padEnd(boxWidth - 2), ansi.reset, ansi.fg.red);
+        buf.push(ansi.reset, ansi.dim, '  r retry · q quit    '.padEnd(boxWidth - 2), ansi.reset, ansi.fg.red);
         buf.push(BOX.vertical);
 
         buf.push(ansi.cursorTo(centerY + 2, boxLeft));

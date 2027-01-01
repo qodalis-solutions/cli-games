@@ -60,7 +60,8 @@ const ansi = {
         darkBlue: `${CSI}34;1m`,
         magenta: `${CSI}35m`,
         cyan: `${CSI}36m`,
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
+        brightWhite: `${CSI}97m`,
         gray: `${CSI}90m`,
         yellow: `${CSI}93m`,
         brightRed: `${CSI}91;1m`,
@@ -768,7 +769,7 @@ export class CliMinesweeperCommandProcessor implements ICliCommandProcessor {
 
                 if (isExploded && this.gameOver) {
                     // The mine that was clicked - bright red background
-                    cellStr = `${ansi.bg.brightRed}${ansi.fg.white}${ansi.bold} ${EXPLODED_CHAR} ${ansi.reset}`;
+                    cellStr = `${ansi.bg.brightRed}${ansi.fg.brightWhite}${ansi.bold} ${EXPLODED_CHAR} ${ansi.reset}`;
                 } else if (cell.revealed) {
                     if (cell.mine) {
                         // Revealed mine (game over, show all mines)
@@ -849,7 +850,7 @@ export class CliMinesweeperCommandProcessor implements ICliCommandProcessor {
         buf.push(ansi.cursorTo(hudRow + 1, this.offsetX));
         buf.push(
             ansi.dim,
-            '  [WASD/Arrows] Move  [Enter/Space] Reveal  [F] Flag  [Esc] Quit',
+            '  wasd/arrows move · enter/space reveal · f flag · esc quit',
             ansi.reset,
         );
 
@@ -908,7 +909,7 @@ export class CliMinesweeperCommandProcessor implements ICliCommandProcessor {
         buf.push(
             ansi.reset,
             ansi.dim,
-            '  [R] Retry [Q] Quit',
+            '  r retry · q quit  ',
             ansi.reset,
             ansi.fg.red,
             ' '.repeat(Math.max(0, boxWidth - 2 - 20)),
@@ -975,7 +976,7 @@ export class CliMinesweeperCommandProcessor implements ICliCommandProcessor {
         buf.push(
             ansi.reset,
             ansi.dim,
-            '  [R] New Game [Q] Quit',
+            '  r new game · q quit  ',
             ansi.reset,
             borderColor,
             ' '.repeat(Math.max(0, boxWidth - 2 - 23)),

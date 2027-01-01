@@ -44,7 +44,8 @@ const ansi = {
     hideCursor: `${CSI}?25l`,
     cursorTo: (row: number, col: number) => `${CSI}${row};${col}H`,
     fg: {
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
+        brightWhite: `${CSI}97m`,
         black: `${CSI}30m`,
         cyan: `${CSI}36m`,
         yellow: `${CSI}93m`,
@@ -197,9 +198,14 @@ export class CliFifteenPuzzleCommandProcessor implements ICliCommandProcessor {
     ): Promise<void> {
         const size = Number(command.args?.['size'] ?? DEFAULT_SIZE);
         if (!Number.isInteger(size) || size < MIN_SIZE || size > MAX_SIZE) {
-            context.writer.writeError(
-                `The size must be a whole number from ${MIN_SIZE} to ${MAX_SIZE}.`,
-            );
+            const message = `The size must be a whole number from ${MIN_SIZE} to ${MAX_SIZE}.`;
+            const hint = `fifteen [size], for example fifteen ${DEFAULT_SIZE}`;
+            // `context.view` exists from Qodalis CLI 3.7; older hosts get the plain error
+            if (context.view?.error) {
+                await context.view.error(message, { hint });
+            } else {
+                context.writer.writeError(message);
+            }
             return;
         }
         this.context = context;
@@ -558,9 +564,9 @@ export class CliFifteenPuzzleCommandProcessor implements ICliCommandProcessor {
                 ansi.reset,
             );
             buf.push(ansi.cursorTo(row, this.offsetX));
-            buf.push(ansi.dim, '[R] New game  [Q] Quit', ansi.reset);
+            buf.push(ansi.dim, 'r new game · q quit', ansi.reset);
         } else {
-            buf.push(ansi.dim, '[←↑↓→] Slide  [R] New  [Esc] Quit', ansi.reset);
+            buf.push(ansi.dim, '←/↑/↓/→ slide · r new · esc quit', ansi.reset);
         }
 
         context.terminal.write(buf.join(''));
@@ -584,7 +590,7 @@ export class CliFifteenPuzzleCommandProcessor implements ICliCommandProcessor {
             ' '.repeat(left) +
             label +
             ' '.repeat(CELL_WIDTH - left - label.length);
-        return `${bg}${ansi.fg.white}${ansi.bold}${text}${ansi.reset}`;
+        return `${bg}${ansi.fg.brightWhite}${ansi.bold}${text}${ansi.reset}`;
     }
 }
 
