@@ -56,7 +56,7 @@ const ansi = {
         green: `${CSI}92m`,
         cyan: `${CSI}36m`,
         gray: `${CSI}90m`,
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
     },
     bold: `${CSI}1m`,
     dim: `${CSI}2m`,
@@ -620,8 +620,8 @@ export class CliConnectFourCommandProcessor implements ICliCommandProcessor {
 
         // ── Controls hint ────────────────────────────────────────────
         const hint = this.outcome
-            ? '[R] New Game  [Q] Quit'
-            : '\u2190\u2192 Move  Enter/1-7 Drop  Esc Quit';
+            ? 'r new game · q quit'
+            : '\u2190\u2192 move · enter/1-7 drop · esc quit';
         buf.push(
             ansi.cursorTo(
                 row,

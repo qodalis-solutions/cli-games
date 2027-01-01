@@ -45,6 +45,6 @@
     "@qodalis/cli-core": "^3.1.0"
   },
   "devDependencies": {
-    "@qodalis/cli-core": "^3.1.0"
+    "@qodalis/cli-core": "^3.7.0"
   }
 }

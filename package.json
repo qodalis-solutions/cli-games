@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@qodalis/cli-core": "^3.1.0",
+    "@qodalis/cli-core": "^3.7.0",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^22.13.11",
     "esbuild": "^0.28.2",

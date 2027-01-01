@@ -37,7 +37,7 @@ const ansi = {
     showCursor: `${CSI}?25h`,
     cursorTo: (row: number, col: number) => `${CSI}${row};${col}H`,
     fg: {
-        white: `${CSI}97m`,
+        white: `${CSI}39m`, // the terminal's own foreground
         cyan: `${CSI}36m`,
         yellow: `${CSI}93m`,
         green: `${CSI}32m`,
@@ -341,16 +341,8 @@ export class Cli2048CommandProcessor implements ICliCommandProcessor {
                     sorted.forEach((entry, i) => {
                         const rank = `${i + 1}`.padStart(2);
                         const score = `${entry.score}`.padStart(6);
-                        const medal =
-                            i === 0
-                                ? ' \uD83E\uDD47'
-                                : i === 1
-                                  ? ' \uD83E\uDD48'
-                                  : i === 2
-                                    ? ' \uD83E\uDD49'
-                                    : '   ';
                         context.writer.writeln(
-                            `  ${rank}. ${context.writer.wrapInColor(score, CliForegroundColor.Cyan)}  ${entry.date}${medal}`,
+                            `  ${rank}. ${context.writer.wrapInColor(score, CliForegroundColor.Cyan)}  ${entry.date}`,
                         );
                     });
                     context.writer.writeln();
@@ -797,7 +789,7 @@ export class Cli2048CommandProcessor implements ICliCommandProcessor {
         buf.push(ansi.cursorTo(hudRow + 1, this.offsetX));
         buf.push(
             ansi.dim,
-            '  [WASD/Arrows] Slide  [U] Undo  [Esc] Quit',
+            '  wasd/arrows slide · u undo · esc quit',
             ansi.reset,
         );
 
@@ -903,7 +895,7 @@ export class Cli2048CommandProcessor implements ICliCommandProcessor {
         buf.push(
             ansi.reset,
             ansi.dim,
-            '  [R] Retry  [Q] Quit',
+            '  r retry · q quit   ',
             ansi.reset,
             ansi.fg.red,
         );
@@ -966,7 +958,7 @@ export class Cli2048CommandProcessor implements ICliCommandProcessor {
         buf.push(
             ansi.reset,
             ansi.dim,
-            ' [C] Continue  [Q] Quit  ',
+            ' c continue · q quit     ',
             ansi.reset,
             ansi.fg.yellow,
         );
