@@ -1,6 +1,6 @@
 {
   "name": "@qodalis/cli-minesweeper",
-  "version": "3.6.1",
+  "version": "3.7.0",
   "description": "@qodalis/cli extension for playing Minesweeper in the terminal.",
   "author": "Nicolae Lupei, Qodalis Solutions",
   "license": "MIT",

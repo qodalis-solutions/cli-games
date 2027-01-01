@@ -5,6 +5,14 @@ This document records all notable changes to the Qodalis CLI game plugins
 `-connect-four`, `-hangman`, `-fifteen-puzzle`, `-mastermind`).
 This project adheres to [Semantic Versioning](https://semver.org/); every game shares one version.
 
+## v3.7.0
+
+The games follow the look of Qodalis CLI 3.7. Game rules, commands, flags and key bindings are unchanged, and every game still loads in a 3.1 to 3.6 host (`@qodalis/cli-core` stays a peer dependency `^3.1.0`; the one 3.7 call is made only when the host has it).
+
+- **Hint lines** on the game screens (and the game-over boxes) use the 3.7 form: lower-case keys, ` · ` between the entries, dim, for example `wasd/arrows slide · u undo · esc quit`.
+- **Messages:** `fifteen` reports a bad board size as `✘ message` with a `→` hint line through `context.view.error` when the host has it (3.7), and through `writeError` otherwise. The medal emoji are gone from the high scores of 2048, Snake and Tetris, and Sudoku's notes indicator is `● notes on` / `○ notes off`. Glyphs that belong to a board (mines, pieces, pegs) stay.
+- **Colours** that read on both the new dark `default` and the new `light` palette: ordinary text (HUD labels, scores, letters, titles) now uses the terminal's own foreground instead of bright white; the tile and piece colours of the boards are unchanged.
+
 ## v3.6.1
 
 This version has no changes of its own. It is released so every Qodalis package keeps one version, together with the other Qodalis packages at 3.6.1.
